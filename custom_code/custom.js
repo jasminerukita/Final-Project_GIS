@@ -2,15 +2,15 @@
   function initUI() {
     if (document.querySelector('.webgis-title-badge')) return;
 
-    // 1. Floating Glassmorphism Title & Identity Badge
+    // 1. Clean Academic Header Badge
     var badge = document.createElement('div');
     badge.className = 'webgis-title-badge';
     badge.innerHTML =
-      '<div class="webgis-title-main">WebGIS Kerawanan Tanah Longsor &amp; Keterpaparan Fisik — Kab. Banjarnegara (UTM 49S)</div>' +
-      '<div class="webgis-title-sub">Jasmine Agniezka Maheswari Rukita (25/574115/PTK/17073) &bull; Magister Teknik Geomatika FT UGM</div>';
+      '<div class="webgis-title-main">WebGIS Kerawanan Tanah Longsor &amp; Keterpaparan — Kab. Banjarnegara</div>' +
+      '<div class="webgis-title-sub">Jasmine Agniezka Maheswari Rukita (25/574115/PTK/17073) &middot; Magister Teknik Geomatika FT UGM</div>';
     document.body.appendChild(badge);
 
-    // 2. Bottom-Left Action Dock (Beranda + Cari Kecamatan + Plotly + User Guide + Reset View)
+    // 2. Bottom-Left Toolbar
     var dock = document.createElement('div');
     dock.className = 'webgis-action-dock';
 
@@ -18,12 +18,11 @@
     btnHome.className = 'guide-fab-btn';
     btnHome.href = 'index.html';
     btnHome.style.textDecoration = 'none';
-    btnHome.innerHTML = '&#127968; Beranda';
+    btnHome.textContent = 'Beranda';
 
-    // Real working Search / Jump to Kecamatan Dropdown
     var kecSelect = document.createElement('select');
     kecSelect.className = 'kec-search-select';
-    kecSelect.innerHTML = '<option value="">&#128269; Cari Kecamatan...</option>';
+    kecSelect.innerHTML = '<option value="">Cari Kecamatan...</option>';
 
     var kecMap = {};
     if (typeof layer_Prioritas_Kecamatan_Banjarnegara_1 !== 'undefined') {
@@ -59,17 +58,17 @@
     var btnPlotly = document.createElement('button');
     btnPlotly.className = 'plotly-fab-btn';
     btnPlotly.type = 'button';
-    btnPlotly.innerHTML = '<span>&#128202;</span><span>Dashboard Statistik Plotly</span>';
+    btnPlotly.textContent = 'Statistik Plotly';
 
     var btnGuide = document.createElement('button');
     btnGuide.className = 'guide-fab-btn';
     btnGuide.type = 'button';
-    btnGuide.innerHTML = '&#10067; Panduan Peta';
+    btnGuide.textContent = 'Panduan';
 
     var btnReset = document.createElement('button');
     btnReset.className = 'guide-fab-btn';
     btnReset.type = 'button';
-    btnReset.innerHTML = '&#127919; Reset Zoom';
+    btnReset.textContent = 'Reset Zoom';
 
     dock.appendChild(btnHome);
     dock.appendChild(kecSelect);
@@ -78,19 +77,18 @@
     dock.appendChild(btnReset);
     document.body.appendChild(dock);
 
-    // 3. Interactive User Guide Card
+    // 3. User Guide Card
     var guideCard = document.createElement('div');
     guideCard.className = 'guide-card';
     guideCard.innerHTML =
       '<div class="guide-card-header">' +
-        '<span>Panduan Interaktif WebGIS</span>' +
+        '<span>Panduan Penggunaan Peta</span>' +
         '<button type="button" class="guide-card-close" id="closeGuideCard">&times;</button>' +
       '</div>' +
-      '<div class="guide-item">&#128269; <b>Cari Kecamatan (Bawah):</b> Pilih nama kecamatan untuk langsung zoom ke wilayah tujuan dan membuka popup datanya.</div>' +
-      '<div class="guide-item">&#128433;&#65039; <b>Klik Kecamatan / Jalan / Titik:</b> Menampilkan popup informasi detail (Ranking, Prioritas, Luas <i>ha</i>, Panjang <i>km</i>).</div>' +
-      '<div class="guide-item">&#128207; <b>Ukur Jarak &amp; Luas (Kiri Atas):</b> Klik ikon penggaris untuk mengukur jarak atau luas area langsung di atas peta.</div>' +
-      '<div class="guide-item">&#128194; <b>Kontrol Layer &amp; Legenda (Kanan Atas):</b> Centang/matikan layer tematik dan citra satelit sesuai kebutuhan.</div>' +
-      '<div class="guide-item">&#128202; <b>Dashboard Plotly:</b> Klik tombol biru untuk membuka grafik interaktif keterpaparan per kecamatan.</div>';
+      '<div class="guide-item"><b>Cari Kecamatan:</b> Pilih nama kecamatan pada menu bawah untuk langsung menuju wilayah tersebut.</div>' +
+      '<div class="guide-item"><b>Popup Atribut:</b> Klik poligon kecamatan, jalan, atau titik untuk melihat data Ranking, Luas (ha), dan Panjang (km).</div>' +
+      '<div class="guide-item"><b>Ukur Jarak/Luas:</b> Gunakan ikon penggaris di kiri atas peta untuk pengukuran metrik.</div>' +
+      '<div class="guide-item"><b>Kontrol Layer:</b> Atur lapisan tematik dan citra satelit melalui panel kanan atas.</div>';
     document.body.appendChild(guideCard);
 
     btnGuide.addEventListener('click', function () {
@@ -109,16 +107,16 @@
       }
     });
 
-    // 4. Interactive Modal containing grafik_plotly_banjarnegara.html
+    // 4. Modal Plotly
     var backdrop = document.createElement('div');
     backdrop.className = 'plotly-modal-backdrop';
     backdrop.innerHTML =
       '<div class="plotly-modal-box">' +
         '<div class="plotly-modal-header">' +
-          '<span>Dashboard Statistik Keterpaparan Tanah Longsor — Kabupaten Banjarnegara</span>' +
+          '<span>Statistik Keterpaparan Tanah Longsor &mdash; Kabupaten Banjarnegara</span>' +
           '<div class="plotly-modal-actions">' +
-            '<a href="grafik_plotly_banjarnegara.html" target="_blank" rel="noopener">&#8599; Buka Tab Penuh</a>' +
-            '<button type="button" id="closePlotlyModal">&times; Tutup</button>' +
+            '<a href="grafik_plotly_banjarnegara.html" target="_blank" rel="noopener">Buka Tab Penuh</a>' +
+            '<button type="button" id="closePlotlyModal">Tutup</button>' +
           '</div>' +
         '</div>' +
         '<iframe class="plotly-modal-iframe" src="grafik_plotly_banjarnegara.html" title="Statistik Plotly Banjarnegara"></iframe>' +
