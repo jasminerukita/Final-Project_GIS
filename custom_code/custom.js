@@ -1,5 +1,7 @@
 (function () {
-  document.addEventListener('DOMContentLoaded', function () {
+  function initUI() {
+    if (document.querySelector('.webgis-title-badge')) return;
+
     // 1. Floating Glassmorphism Title & Identity Badge
     var badge = document.createElement('div');
     badge.className = 'webgis-title-badge';
@@ -87,5 +89,11 @@
         backdrop.classList.remove('open');
       }
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUI);
+  } else {
+    initUI();
+  }
 })();
