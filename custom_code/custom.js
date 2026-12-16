@@ -1,9 +1,11 @@
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
-    // 1. Floating Title Badge
+    // 1. Floating Title & Identity Badge
     var badge = document.createElement('div');
     badge.className = 'webgis-title-badge';
-    badge.textContent = 'WebGIS Kerawanan Tanah Longsor & Keterpaparan Fisik — Kab. Banjarnegara (UTM 49S)';
+    badge.innerHTML =
+      '<div class="webgis-title-main">WebGIS Kerawanan Tanah Longsor &amp; Keterpaparan Fisik — Kab. Banjarnegara (UTM 49S)</div>' +
+      '<div class="webgis-title-sub">Jasmine Agniezka Maheswari Rukita (25/574115/PTK/17073) &bull; Magister Teknik Geomatika FT UGM</div>';
     document.body.appendChild(badge);
 
     // 2. Floating Action Button for Plotly Dashboard
