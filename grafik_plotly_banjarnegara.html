@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistik Keterpaparan Longsor — Kabupaten Banjarnegara</title>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f294a;
+      --blue: #2b6cb0;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --red: #dc2626;
+      --amber: #d97706;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f294a 0%, #1e40af 100%);
+      color: white;
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.15);
+    }
+    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    header p { font-size: 0.85rem; color: #cbd5e1; margin-top: 2px; }
+    .btn-map {
+      background: #ffffff;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-map:hover { transform: translateY(-1px); background: #eff6ff; }
+    .container { max-width: 1280px; margin: 24px auto; padding: 0 20px 40px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid var(--blue);
+    }
+    .kpi-card.red { border-left-color: var(--red); }
+    .kpi-card.amber { border-left-color: var(--amber); }
+    .kpi-card.green { border-left-color: var(--green); }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.65rem; font-weight: 700; color: var(--navy); margin: 4px 0; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    .chart-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
+    }
+    .chart-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .chart-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dashboard Statistik Kerawanan Longsor &amp; Keterpaparan Fisik — Kab. Banjarnegara</h1>
+      <p>Final Project Praktikum SIG (EPSG:32749) &bull; Jasmine Agniezka M. R. (25/574115/PTK/17073) &bull; Magister Teknik Geomatika FT UGM</p>
+    </div>
+    <a href="index.html" class="btn-map">&#127758; Kembali ke Peta WebGIS</a>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card red">
+        <div class="kpi-label">Total Jalan Terpapar</div>
+        <div class="kpi-value">389,72 km</div>
+        <div class="kpi-sub">5.351 segmen pada zona bahaya tinggi</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Total Permukiman Terpapar</div>
+        <div class="kpi-value">2.038,14 ha</div>
+        <div class="kpi-sub">3.857 bidang poligon permukiman</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kecamatan Prioritas I</div>
+        <div class="kpi-value">5 Kecamatan</div>
+        <div class="kpi-sub">Batur, Banjarnegara, Madukara, Banjarmangu, Karangkobar</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Validasi Model MaxEnt</div>
+        <div class="kpi-value">AUC 0,815</div>
+        <div class="kpi-sub">&plusmn; 0,035 (96 titik historis BPBD)</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">1. Peringkat Keterpaparan Permukiman (ha) dan Jaringan Jalan (km) per Kecamatan</div>
+      <div class="chart-desc">Arahkan kursor ke batang grafik untuk melihat angka detail. Diurutkan dari Prioritas I (paling kritis) hingga Prioritas III.</div>
+      <div id="chart-bar" style="width:100%;height:460px;"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-title">2. Proporsi Jalan Terpapar Menurut Hierarki Fungsi</div>
+        <div class="chart-desc">Mayoritas jalan terpapar adalah jalan desa/lingkungan (62,32%) yang berisiko memutus akses evakuasi.</div>
+        <div id="chart-donut" style="width:100%;height:380px;"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">3. Klaster Risiko: Permukiman (ha) vs Jalan (km)</div>
+        <div class="chart-desc">Pemetaan posisi kritis tiap kecamatan berdasarkan kombinasi dua elemen berisiko.</div>
+        <div id="chart-scatter" style="width:100%;height:380px;"></div>
+      </div>
+    </div>
+
+    <footer>
+      Sumber Data: Peta RBI 1:25.000 &amp; DEMNAS BIG (UTM Zone 49S), BPBD Kab. Banjarnegara &bull; Visualisasi Interaktif Plotly.js
+    </footer>
+  </div>
+
+  <script>
+    const dataKec = [
+      { kec: "Batur", rank: 1, prio: "Prioritas 1 (Sangat Kritis)", ha: 196.20, km: 65.74 },
+      { kec: "Banjarnegara", rank: 2, prio: "Prioritas 1 (Sangat Kritis)", ha: 197.09, km: 26.06 },
+      { kec: "Madukara", rank: 3, prio: "Prioritas 1 (Sangat Kritis)", ha: 157.55, km: 20.75 },
+      { kec: "Banjarmangu", rank: 4, prio: "Prioritas 1 (Sangat Kritis)", ha: 142.68, km: 23.55 },
+      { kec: "Karangkobar", rank: 5, prio: "Prioritas 1 (Sangat Kritis)", ha: 139.13, km: 24.14 },
+      { kec: "Mandiraja", rank: 6, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 112.06, km: 26.91 },
+      { kec: "Purwanegara", rank: 7, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 101.94, km: 28.69 },
+      { kec: "Pagentan", rank: 8, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 122.45, km: 19.72 },
+      { kec: "Wanayasa", rank: 9, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 118.34, km: 19.53 },
+      { kec: "Pagedongan", rank: 10, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 108.98, km: 19.90 },
+      { kec: "Pejawaran", rank: 11, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 99.63, km: 20.00 },
+      { kec: "Punggelan", rank: 12, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 111.37, km: 16.80 },
+      { kec: "Kalibening", rank: 13, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 85.35, km: 15.87 },
+      { kec: "Wanadadi", rank: 14, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 77.12, km: 14.39 },
+      { kec: "Bawang", rank: 15, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 73.78, km: 12.15 },
+      { kec: "Sigaluh", rank: 16, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 71.38, km: 10.46 },
+      { kec: "Pandanarum", rank: 17, prio: "Prioritas 2 (Tinggi/Sedang)", ha: 62.68, km: 12.31 },
+      { kec: "Susukan", rank: 18, prio: "Prioritas 3 (Rendah)", ha: 24.23, km: 5.63 },
+      { kec: "Rakit", rank: 19, prio: "Prioritas 3 (Rendah)", ha: 24.10, km: 4.16 },
+      { kec: "Purwareja Klampok", rank: 20, prio: "Prioritas 3 (Rendah)", ha: 9.86, km: 2.53 }
+    ];
+
+    // 1. Bar Chart (Dual Y-Axis)
+    const traceHa = {
+      x: dataKec.map(d => d.kec),
+      y: dataKec.map(d => d.ha),
+      name: "Permukiman Terpapar (ha)",
+      type: "bar",
+      marker: { color: "#1e40af", opacity: 0.88 },
+      hovertemplate: "<b>%{x}</b><br>Permukiman: %{y:.2f} ha<extra></extra>"
+    };
+    const traceKm = {
+      x: dataKec.map(d => d.kec),
+      y: dataKec.map(d => d.km),
+      name: "Jaringan Jalan Terpapar (km)",
+      type: "scatter",
+      mode: "lines+markers",
+      yaxis: "y2",
+      line: { color: "#dc2626", width: 3 },
+      marker: { size: 8, color: "#dc2626" },
+      hovertemplate: "<b>%{x}</b><br>Jalan: %{y:.2f} km<extra></extra>"
+    };
+    Plotly.newPlot("chart-bar", [traceHa, traceKm], {
+      margin: { t: 20, b: 95, l: 60, r: 60 },
+      xaxis: { tickangle: -35 },
+      yaxis: { title: "Luas Permukiman (ha)", gridcolor: "#e2e8f0" },
+      yaxis2: { title: "Panjang Jalan (km)", overlaying: "y", side: "right", showgrid: false },
+      legend: { orientation: "h", y: 1.08, x: 0.5, xanchor: "center" },
+      plot_bgcolor: "#ffffff",
+      paper_bgcolor: "#ffffff"
+    }, { responsive: true });
+
+    // 2. Donut Chart Road Hierarchy
+    Plotly.newPlot("chart-donut", [{
+      labels: ["Jalan Desa / Lingkungan", "Jalan Setapak", "Jalan Lokal Antarkecamatan"],
+      values: [242.86, 82.06, 64.80],
+      type: "pie",
+      hole: 0.52,
+      marker: { colors: ["#dc2626", "#f59e0b", "#2563eb"] },
+      textinfo: "label+percent",
+      hovertemplate: "<b>%{label}</b><br>Panjang: %{value:.2f} km (%{percent})<extra></extra>"
+    }], {
+      margin: { t: 20, b: 20, l: 20, r: 20 },
+      showlegend: true,
+      legend: { orientation: "h", y: -0.1 }
+    }, { responsive: true });
+
+    // 3. Scatter Plot by Priority Cluster
+    const groups = [
+      { name: "Prioritas I (Sangat Kritis)", color: "#dc2626" },
+      { name: "Prioritas 2 (Tinggi/Sedang)", color: "#d97706" },
+      { name: "Prioritas 3 (Rendah)", color: "#059669" }
+    ];
+    const scatterTraces = groups.map(g => {
+      const subset = dataKec.filter(d => (g.name.includes("I") && d.prio.includes("1")) || d.prio === g.name);
+      return {
+        x: subset.map(d => d.ha),
+        y: subset.map(d => d.km),
+        text: subset.map(d => `#${d.rank} ${d.kec}`),
+        mode: "markers+text",
+        textposition: "top center",
+        textfont: { size: 10 },
+        name: g.name,
+        type: "scatter",
+        marker: { size: 12, color: g.color, line: { width: 1, color: "#fff" } },
+        hovertemplate: "<b>%{text}</b><br>Permukiman: %{x:.2f} ha<br>Jalan: %{y:.2f} km<extra></extra>"
+      };
+    });
+    Plotly.newPlot("chart-scatter", scatterTraces, {
+      margin: { t: 20, b: 50, l: 60, r: 20 },
+      xaxis: { title: "Luas Permukiman Terpapar (ha)", gridcolor: "#e2e8f0" },
+      yaxis: { title: "Panjang Jalan Terpapar (km)", gridcolor: "#e2e8f0" },
+      legend: { orientation: "h", y: -0.22 },
+      plot_bgcolor: "#ffffff"
+    }, { responsive: true });
+  </script>
+</body>
+</html>

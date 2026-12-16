@@ -1,0 +1,126 @@
+/* Modern WebGIS Portal Styling */
+.webgis-title-badge {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background: rgba(15, 41, 74, 0.92);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  text-align: center;
+  max-width: 90vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plotly-fab-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 20px;
+  z-index: 1000;
+  background: linear-gradient(135deg, #0f294a 0%, #1e40af 100%);
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 41, 74, 0.38);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+}
+
+.plotly-fab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 41, 74, 0.5);
+}
+
+.plotly-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  padding: 24px;
+}
+
+.plotly-modal-backdrop.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plotly-modal-box {
+  width: 100%;
+  max-width: 1220px;
+  height: 90vh;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.plotly-modal-header {
+  background: #0f294a;
+  color: #ffffff;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.plotly-modal-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.plotly-modal-actions a,
+.plotly-modal-actions button {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.plotly-modal-actions button:hover,
+.plotly-modal-actions a:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.plotly-modal-iframe {
+  width: 100%;
+  flex: 1;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .webgis-title-badge { display: none; }
+  .plotly-modal-backdrop { padding: 8px; }
+  .plotly-modal-box { height: 94vh; }
+}
