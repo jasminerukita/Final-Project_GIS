@@ -10,9 +10,15 @@
       '<div class="webgis-title-sub">Jasmine Agniezka Maheswari Rukita (25/574115/PTK/17073) &bull; Magister Teknik Geomatika FT UGM</div>';
     document.body.appendChild(badge);
 
-    // 2. Bottom-Left Action Dock (Plotly + User Guide + Reset View)
+    // 2. Bottom-Left Action Dock (Beranda + Plotly + User Guide + Reset View)
     var dock = document.createElement('div');
     dock.className = 'webgis-action-dock';
+
+    var btnHome = document.createElement('a');
+    btnHome.className = 'guide-fab-btn';
+    btnHome.href = 'index.html';
+    btnHome.style.textDecoration = 'none';
+    btnHome.innerHTML = '&#127968; Beranda';
 
     var btnPlotly = document.createElement('button');
     btnPlotly.className = 'plotly-fab-btn';
@@ -29,12 +35,13 @@
     btnReset.type = 'button';
     btnReset.innerHTML = '&#127919; Reset Zoom';
 
+    dock.appendChild(btnHome);
     dock.appendChild(btnPlotly);
     dock.appendChild(btnGuide);
     dock.appendChild(btnReset);
     document.body.appendChild(dock);
 
-    // 3. Interactive User Guide Card
+    // 3. Interactive User Guide Card (only real active features!)
     var guideCard = document.createElement('div');
     guideCard.className = 'guide-card';
     guideCard.innerHTML =
@@ -42,11 +49,11 @@
         '<span>Panduan Interaktif WebGIS</span>' +
         '<button type="button" class="guide-card-close" id="closeGuideCard">&times;</button>' +
       '</div>' +
-      '<div class="guide-item">&#128433;&#65039; <b>Klik Kecamatan / Jalan / Titik:</b> Menampilkan popup informasi detail (Ranking, Prioritas, Luas <i>ha</i>, Panjang <i>km</i>).</div>' +
-      '<div class="guide-item">&#128269; <b>Cari Kecamatan (Kiri Atas):</b> Ketik nama kecamatan untuk langsung zoom ke wilayah tujuan.</div>' +
-      '<div class="guide-item">&#128207; <b>Ukur Jarak &amp; Luas (Kiri Atas):</b> Gunakan alat ukur metrik langsung di atas peta.</div>' +
-      '<div class="guide-item">&#128194; <b>Kontrol Layer (Kanan Atas):</b> Centang/matikan layer tematik dan citra satelit sesuai kebutuhan.</div>' +
-      '<div class="guide-item">&#128202; <b>Dashboard Plotly:</b> Klik tombol biru untuk membuka grafik interaktif keterpaparan per kecamatan.</div>';
+      '<div class="guide-item">&#128433;&#65039; <b>Klik Kecamatan / Jalan / Permukiman:</b> Menampilkan popup informasi detail (Ranking, Prioritas, Luas <i>ha</i>, Panjang <i>km</i>).</div>' +
+      '<div class="guide-item">&#128207; <b>Ukur Jarak &amp; Luas (Kiri Atas):</b> Klik ikon penggaris untuk mengukur jarak atau luas area langsung di atas peta.</div>' +
+      '<div class="guide-item">&#128194; <b>Kontrol Layer &amp; Legenda (Kanan Atas):</b> Centang/matikan layer tematik dan citra satelit sesuai kebutuhan analisis.</div>' +
+      '<div class="guide-item">&#128202; <b>Dashboard Plotly:</b> Klik tombol biru untuk membuka grafik interaktif keterpaparan per kecamatan.</div>' +
+      '<div class="guide-item">&#127919; <b>Reset Zoom:</b> Mengembalikan tampilan peta ke seluruh wilayah Kabupaten Banjarnegara.</div>';
     document.body.appendChild(guideCard);
 
     btnGuide.addEventListener('click', function () {
